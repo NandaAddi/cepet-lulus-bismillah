@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-oxford-navy: #002147;
+  --color-deep-navy: #00152E;
+  --color-academic-ivory: #F8F7F2;
+  --color-paper-white: #FFFFFF;
+  --color-antique-gold: #B69A58;
+  --color-muted-ink: #595959;
+  --color-soft-border: #E7E5DF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8F7F2;
+    color: #00152E;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, #B69A58 0%, #E7E5DF 75%, transparent 100%);
+}
+
+.gold-rule-center {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #B69A58 50%, transparent 100%);
+}
